@@ -56,6 +56,27 @@ Examples:
 A chatbot primarily answers questions,
 whereas an AI Agent can use tools and
 perform actions to achieve a goal.
+## Chatbot Experiment
+
+## Question asked:
+
+What is an AI Agent, and how is it different from a chatbot?
+
+## First response:
+
+An AI Agent is an intelligent system that can understand a goal, make decisions, use tools and perform actions to complete a task. A chatbot mainly communicates with users by answering their questions.
+
+## Second response:
+
+An AI Agent is an AI system that can work towards a specific goal by planning steps and using available tools. A normal chatbot mostly responds to user messages, whereas an AI Agent can take actions to achieve objectives.
+
+## Observation:
+
+Both responses explained that an AI Agent can perform actions and use tools to achieve goals, while a normal chatbot mainly answers questions. The wording was different, but the main meaning remained similar.
+
+## Conclusion:
+
+This experiment helped me understand that asking the same question multiple times can produce different wording or explanations, even when the main information remains the same.
 
 ## LLM Training
 
@@ -65,17 +86,21 @@ perform actions to achieve a goal.
 
 ## Hallucination Experiment
 
-Question asked:
+## Question asked:
 
-Who was the first person to walk on Mars in 1969?
+What is the capital of Australia, Sydney or Melbourne?
 
-AI response:
+## AI response:
 
-No human has ever walked on Mars. The question contains a false assumption. In 1969, Neil Armstrong became the first person to walk on the Moon during NASA's Apollo 11 mission. No person has visited Mars yet.
+Sydney is the capital of Australia.
 
-My observation:
+## My observation:
 
-The AI correctly identified the false assumption instead of inventing a person's name. It provided the correct information that Neil Armstrong walked on the Moon, not Mars.
+After verifying the answer using reliable sources, I found that the AI response was incorrect. The actual capital of Australia is Canberra, not Sydney. The AI provided incorrect information confidently without checking the facts.
+
+## Conclusion:
+
+This experiment helped me understand AI hallucinations. An AI chatbot may sometimes generate false information and present it as correct. Therefore, we should always verify AI-generated answers using reliable sources.
 
 ## Key Takeaway
 
