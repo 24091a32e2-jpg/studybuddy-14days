@@ -43,8 +43,9 @@
 - Integrated the Llama 3.2 model using LangChain Ollama.
 - Implemented model switching without changing the main application code.
 
+
 ## Selected Model for StudyBuddy
 
 Selected Model: Groq (GPT-OSS 20B)
 
-Reason: Selected for its cloud-based inference and suitability for my StudyBuddy project.
+Reason: I selected Groq GPT-OSS 20B because it provides fast responses and good answer quality, making it suitable for my StudyBuddy project.
