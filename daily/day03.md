@@ -10,13 +10,21 @@
 5. LangChain Ecosystem
 6. LangGraph and LangSmith
 
+
 ## Model Comparison
 
 | Model | Average Response Time | Quality Score |
 |---|---|---|
-| Groq Small (20B) | Add actual time | Add score /5 |
-| Groq Large (120B) | Add actual time | Add score /5 |
-| Ollama (Llama 3.2) | Add actual time | Add score /5 |
+| Groq Small (20B) | 1.54 seconds | 4/5 |
+| Groq Large (120B) | 1.30 seconds | 5/5 |
+| Ollama (Llama 3.2) | 32.71 seconds | 4/5 |
+
+### Observation
+
+- Groq Large was the fastest in this test.
+- Groq Small also provided fast responses.
+- Ollama successfully ran locally but took more time to generate answers.
+- All three models provided relevant answers to the prompts.
 
 ## Key Learnings
 
