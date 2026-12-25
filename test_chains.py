@@ -1,27 +1,38 @@
 
 from studybuddy.chains import explain_chain, study_chain
 
-# Test explain_chain
+# Test 1: Explain embeddings
+print("========== EXPLANATION ==========")
+
 result = explain_chain.invoke({
-    "level": "school",
-    "topic": "embeddings"
+    "level": "college",
+    "topic": "embeddings in Large Language Models"
 })
 
-print("EXPLANATION:")
 print(result)
 
-# Test study_chain using batch
+
+# Test 2: Generate revision points for multiple topics
 topics = [
-    {"level": "college", "topic": "tokens"},
-    {"level": "college", "topic": "temperature"},
-    {"level": "college", "topic": "context window"}
+    {
+        "level": "college",
+        "topic": "tokens in Large Language Models"
+    },
+    {
+        "level": "college",
+        "topic": "temperature parameter in LLMs"
+    },
+    {
+        "level": "college",
+        "topic": "context window in Large Language Models"
+    }
 ]
 
-results = study_chain.batch(topics)
+print("\n========== REVISION POINTS ==========")
 
-print("\nREVISION POINTS:")
+results = study_chain.batch(topics)
 
 for topic, result in zip(topics, results):
     print(f"\nTopic: {topic['topic']}")
     print(result)
-    print("----------------------")
+    print("-" * 50)
