@@ -39,3 +39,52 @@ The goal is to build an intelligent study assistant using Generative AI, Large L
 ## Project Status
 
 Currently learning the fundamentals and collecting study materials. The application will be developed throughout the 14-day challenge.
+
+# StudyBuddy v0.1
+
+An AI-powered study assistant built using Python, LangChain, Groq and Streamlit.
+
+## Features
+
+- Interactive AI chatbot with conversation history.
+- Simple topic explanations.
+- Three revision points for each topic.
+- Automatic flashcard generation.
+- Beginner-friendly learning experience.
+
+## Tech Stack
+
+- Python
+- LangChain
+- Groq LLM
+- Streamlit
+- Pydantic
+
+## Screenshots
+
+### Chat Mode
+![StudyBuddy Chat](screenshots/studybuddy-chat.png)
+
+### Explain Mode
+![StudyBuddy Explain](screenshots/studybuddy-explain.png)
+
+### Flashcards Mode
+![StudyBuddy Flashcards](screenshots/studybuddy-flashcards.png)
+
+## Run Locally
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Start the application:
+
+```bash
+streamlit run app.py
+```
+
+## Version
+
+StudyBuddy v0.1
