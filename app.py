@@ -2,7 +2,14 @@
 import streamlit as st
 
 from studybuddy.chat import chat
-from studybuddy.chains import study_chain, make_flashcards
+
+from studybuddy.chains import (
+    study_chain,
+    make_flashcards,
+    summarise_documents,
+)
+
+from studybuddy.loaders import load_all
 
 
 # ---------------------------------
@@ -35,7 +42,12 @@ st.sidebar.title("StudyBuddy Menu")
 
 mode = st.sidebar.radio(
     "Choose a mode",
-    ["Chat", "Explain", "Flashcards"]
+    [
+        "Chat",
+        "Explain",
+        "Flashcards",
+        "Summarise my notes"
+    ]
 )
 
 
@@ -72,14 +84,18 @@ if mode == "Chat":
 
             with st.spinner("StudyBuddy is thinking..."):
 
-                reply, updated_history = chat(
-                    st.session_state.history,
-                    user_text
-                )
+                try:
+                    reply, updated_history = chat(
+                        st.session_state.history,
+                        user_text
+                    )
 
-                st.session_state.history = updated_history
+                    st.session_state.history = updated_history
 
-                st.write(reply)
+                    st.write(reply)
+
+                except Exception as e:
+                    st.error(f"Something went wrong: {e}")
 
 
 # ---------------------------------
@@ -139,7 +155,7 @@ elif mode == "Flashcards":
                 try:
                     result = make_flashcards(topic)
 
-                    # Convert structured output to a dictionary
+                    # Convert structured output to dictionary
                     data = (
                         result.model_dump()
                         if hasattr(result, "model_dump")
@@ -193,9 +209,56 @@ elif mode == "Flashcards":
 
 
 # ---------------------------------
+# DAY 8 - SUMMARISE MY NOTES
+# ---------------------------------
+
+elif mode == "Summarise my notes":
+
+    st.header("📚 Summarise my notes")
+
+    st.write(
+        "StudyBuddy reads your PDF and TXT files "
+        "and generates beginner-friendly summaries."
+    )
+
+    if st.button("Summarise my notes"):
+
+        with st.spinner("Reading your study materials..."):
+
+            try:
+                documents = load_all("data")
+
+                if documents:
+
+                    st.success(
+                        f"Successfully loaded {len(documents)} documents."
+                    )
+
+                    summary = summarise_documents(documents)
+
+                    st.subheader("Your Summary")
+
+                    st.write(summary)
+
+                else:
+
+                    st.warning(
+                        "No PDF or TXT documents found in data folder."
+                    )
+
+            except Exception as e:
+
+                st.error(
+                    f"Summarisation failed: {e}"
+                )
+
+
+# ---------------------------------
 # FOOTER
 # ---------------------------------
 
 st.sidebar.divider()
+
 st.sidebar.caption("Made with ❤️ using Python and Streamlit")
+
 st.sidebar.caption("StudyBuddy v0.1")

@@ -1,3 +1,4 @@
+
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 
@@ -5,7 +6,7 @@ from studybuddy.llm import get_llm
 from studybuddy.schemas import FlashcardSet, QuizSet
 
 
-# Get the LLM
+# Initialize LLM
 llm = get_llm()
 
 
@@ -98,3 +99,80 @@ def make_quiz(topic):
             raise ValueError("Invalid correct answer index")
 
     return result
+
+
+# =====================================
+# DAY 8 - DOCUMENT SUMMARISATION
+# =====================================
+
+summarise_prompt = ChatPromptTemplate.from_template(
+    """
+    You are StudyBuddy, a helpful study assistant.
+
+    Summarise the following study material for a beginner.
+
+    Give:
+    1. A simple introduction.
+    2. Important concepts.
+    3. Key points in bullet form.
+    4. A short conclusion.
+
+    Study material:
+    {text}
+    """
+)
+
+summarise_chain = (
+    summarise_prompt
+    | llm
+    | StrOutputParser()
+)
+
+
+# Stuff summarisation
+def summarise_documents(documents):
+
+    text = "\n\n".join(
+        doc.page_content for doc in documents
+    )
+
+    if not text.strip():
+        return "No readable text found."
+
+    return summarise_chain.invoke({
+        "text": text
+    })
+
+
+# Map-Reduce summarisation
+def summarise_map_reduce(documents):
+
+    if not documents:
+        return "No documents found."
+
+    page_summaries = []
+
+    # MAP STEP: Summarise each page sequentially
+    for index, doc in enumerate(documents, start=1):
+
+        print(
+            f"Summarising PDF page {index}/{len(documents)}...",
+            flush=True
+        )
+
+        summary = summarise_chain.invoke({
+            "text": doc.page_content
+        })
+
+        page_summaries.append(summary)
+
+    # REDUCE STEP: Combine individual summaries
+    print("Combining page summaries...", flush=True)
+
+    combined_text = "\n\n".join(page_summaries)
+
+    final_summary = summarise_chain.invoke({
+        "text": combined_text
+    })
+
+    return final_summary
