@@ -11,6 +11,9 @@ from studybuddy.chains import (
 
 from studybuddy.loaders import load_all
 
+# DAY 11 - RAG
+from studybuddy.rag import ask_notes
+
 
 # ---------------------------------
 # PAGE CONFIGURATION
@@ -46,7 +49,8 @@ mode = st.sidebar.radio(
         "Chat",
         "Explain",
         "Flashcards",
-        "Summarise my notes"
+        "Summarise my notes",
+        "Ask my notes"
     ]
 )
 
@@ -59,7 +63,6 @@ if mode == "Chat":
 
     st.header("💬 Chat with StudyBuddy")
 
-    # Display previous conversation
     for message in st.session_state.history:
 
         if message.type == "human":
@@ -70,7 +73,6 @@ if mode == "Chat":
             with st.chat_message("assistant"):
                 st.write(message.content)
 
-    # Chat input
     user_text = st.chat_input(
         "Ask me anything you are studying..."
     )
@@ -85,6 +87,7 @@ if mode == "Chat":
             with st.spinner("StudyBuddy is thinking..."):
 
                 try:
+
                     reply, updated_history = chat(
                         st.session_state.history,
                         user_text
@@ -118,6 +121,7 @@ elif mode == "Explain":
             with st.spinner("Preparing your explanation..."):
 
                 try:
+
                     result = study_chain.invoke({
                         "topic": topic,
                         "level": "beginner"
@@ -153,16 +157,15 @@ elif mode == "Flashcards":
             with st.spinner("Generating your flashcards..."):
 
                 try:
+
                     result = make_flashcards(topic)
 
-                    # Convert structured output to dictionary
                     data = (
                         result.model_dump()
                         if hasattr(result, "model_dump")
                         else result
                     )
 
-                    # Find the list containing flashcards
                     cards = next(
                         (
                             value for value in data.values()
@@ -226,6 +229,7 @@ elif mode == "Summarise my notes":
         with st.spinner("Reading your study materials..."):
 
             try:
+
                 documents = load_all("data")
 
                 if documents:
@@ -237,7 +241,6 @@ elif mode == "Summarise my notes":
                     summary = summarise_documents(documents)
 
                     st.subheader("Your Summary")
-
                     st.write(summary)
 
                 else:
@@ -247,10 +250,63 @@ elif mode == "Summarise my notes":
                     )
 
             except Exception as e:
+                st.error(f"Summarisation failed: {e}")
 
-                st.error(
-                    f"Summarisation failed: {e}"
-                )
+
+# ---------------------------------
+# DAY 11 - ASK MY NOTES (RAG)
+# ---------------------------------
+
+elif mode == "Ask my notes":
+
+    st.header("📖 Ask My Notes")
+
+    st.write(
+        "Ask questions about your uploaded study materials. "
+        "StudyBuddy will retrieve relevant information "
+        "and show the sources."
+    )
+
+    question = st.text_input(
+        "Enter your question",
+        placeholder="Example: What is Artificial Intelligence?"
+    )
+
+    if st.button("Ask StudyBuddy"):
+
+        if question.strip():
+
+            with st.spinner("Searching your notes..."):
+
+                try:
+
+                    answer = ask_notes(question)
+
+                    st.subheader("Answer")
+
+                    st.write(answer)
+
+                    st.info(
+                        "StudyBuddy generates answers using "
+                        "your indexed study materials."
+                    )
+
+                    with st.expander("📚 View Sources and References"):
+
+                        st.write(
+                            "Source references are included "
+                            "in the answer above."
+                        )
+
+                except Exception as e:
+
+                    st.error(
+                        f"Unable to answer your question: {e}"
+                    )
+
+        else:
+
+            st.warning("Please enter a question first.")
 
 
 # ---------------------------------
@@ -261,4 +317,4 @@ st.sidebar.divider()
 
 st.sidebar.caption("Made with ❤️ using Python and Streamlit")
 
-st.sidebar.caption("StudyBuddy v0.1")
+st.sidebar.caption("StudyBuddy v0.2")
