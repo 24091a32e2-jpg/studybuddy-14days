@@ -1,0 +1,161 @@
+{
+  "name": "StudyBuddy - Day 12 Introduction",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "46845ad3-7c44-40a1-a312-f72e81e6f0d5",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "url": "https://en.wikipedia.org/api/rest_v1/page/summary/Transformer_(deep_learning_architecture)",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "74300c42-b894-43a9-b328-e4364dc1f283",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a511c1b3-96eb-4f5f-a9bf-e487aa6608b2",
+              "name": "title",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "5d93ccef-b151-4322-8090-0d74d25ca133",
+              "name": "extract",
+              "value": "={{ $json.extract.slice(0, 800) }}",
+              "type": "string"
+            },
+            {
+              "id": "e857e4eb-16b9-485e-895e-e3187b6a0b6a",
+              "name": "date",
+              "value": "=\t{{ $now.toFormat('yyyy-MM-dd') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        448,
+        0
+      ],
+      "id": "476b003c-1972-483b-b222-d3f557b444d8",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "You are StudyBuddy, a friendly study assistant for beginners.\n\nRead the following Wikipedia summary about the topic:\nTitle: {{ $json.title }}\n\nSummary:\n{{ $json.extract }}\n\nCreate exactly 3 short and useful revision bullet points.\n\nInstructions:\n1. Use simple English.\n2. Include only information supported by the summary.\n3. Make each point easy for a beginner to understand.\n4. Do not add unrelated information.\n5. Return only the 3 bullet points.",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        672,
+        0
+      ],
+      "id": "182a76b1-57b5-4b83-afc3-668248a2b3d8",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "model": "meta-llama/llama-prompt-guard-2-22m",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        608,
+        208
+      ],
+      "id": "a53e1a15-fbee-4b35-bd05-bfe6d6b3ea6f",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "pZvzgKh30RGJWq6U",
+          "name": "Groq account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "2adf7945-2ad5-43f2-8970-76aced8f2683",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0df1d987bcb755427c10d64c5fa33e03c2448968e9b7071d121337e96e249e58"
+  },
+  "nodeGroups": [],
+  "id": "rCfy0qHyGtCEDYfb",
+  "tags": []
+}
